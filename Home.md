@@ -1,8 +1,8 @@
-# Usage
+## Usage
 
 Mercury-SSH reads configuration data from standard [JSON](http://en.wikipedia.org/wiki/JSON) files saved on the device's external storage. Simply put your configuration files into the folder named *Mercury-SSH* on the device's external storage and you are ready to go.
 
-# Writing a configuration file
+## Writing a configuration file
 
 Few lines of code are better than thousand words, so let's start with a sample configuration file:
 
@@ -31,7 +31,7 @@ Few lines of code are better than thousand words, so let's start with a sample c
 
 As you can see, a configuration file wrapps all the information you need to connect to a remote server and all the commands you want to send to it into a JSON object. The structure of this object is quite simple and is summarized below.
 
-### Server property summary
+**Server property summary**
 
 Property | Type | Notes | Description
 ---------|------|-------|------------
@@ -42,7 +42,7 @@ Property | Type | Notes | Description
 `password` | string | mandatory | Login password.
 `commands` | array | optional | An array of objects defining available commands for the server. Read more for details.
 
-### Command property summary
+**Command property summary**
 
 Property | Type | Notes | Description
 ---------|------|-------|------------
@@ -50,6 +50,6 @@ Property | Type | Notes | Description
 `sudo` | boolean | optional, defaults to `false` | State if the command needs to be executed as root.
 `cmd` | string | mandatory | The command itself.
 
-## Format
+**Format**
 
 Each configuration file must be an UTF-8/16/32 encoded text file with `.json` extension.
