@@ -1,3 +1,7 @@
+## Usage
+
+Mercury-SSH reads configuration data from standard [JSON](http://en.wikipedia.org/wiki/JSON) files saved on the device's external storage. Simply put your configuration files into the folder named *Mercury-SSH*, the app will do the rest.
+
 ## Format
 
 Each configuration file must be an UTF-8/16/32 encoded text file with `.json` extension, containing a valid JSON object defining a server and its commands according to the following specifications.
