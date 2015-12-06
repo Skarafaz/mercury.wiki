@@ -8,23 +8,19 @@ Few lines of code are better than thousand words, so let's start with a sample c
 
 ```javascript
 {
-    "name" : "Mediaserver",
-    "host" : "192.168.0.150",
+    "name" : "Server",
+    "host" : "192.168.0.1",
     "port" : 22,
-    "user" : "an",
-    "password" : "12345",
+    "user" : "user",
+    "password" : "12345678",
     "commands" : [ {
-        "name" : "Restart plex",
+        "name" : "Restart apache",
         "sudo" : true,
-        "cmd" : "service plexmediaserver restart"
+        "cmd" : "service apache2 restart"
     }, {
-        "name" : "Shutdown",
+        "name" : "Rsync",
         "sudo" : true,
-        "cmd" : "shutdown -h now"
-    }, {
-        "name" : "Rsync music",
-        "sudo" : true,
-        "cmd" : "rsync -a --delete --exclude '.@__qini' --chown=root:root --chmod=D775,F664 /mnt/nas/music/ /var/data/music/"
+        "cmd" : "rsync -a --delete /src/ /dst/"
     } ]
 }
 ```
@@ -33,22 +29,22 @@ As you can see, a configuration file wrapps all the information you need to conn
 
 **Server property summary**
 
-Property | Type | Notes | Description
----------|------|-------|------------
-`name` | string | optional, defaults to `"Server"` | Friendly name (used as label).
-`host` | string | mandatory | Target hostname or IP address.
-`port` | integer (1-65535) | optional, defaults to 22 | Target port.
-`user` | string | mandatory | Login user.
-`password` | string | mandatory | Login password.
-`commands` | array | optional | An array of objects defining available commands for the server. Read more for details.
+Property | Type | Notes
+---------|------|-------
+`name` | string | Friendly name (used as label). Optional, defaults to `"Server"`.
+`host` | string | Target hostname or IP address. Mandatory.
+`port` | integer | Target port (1-65535). Optional, defaults to 22.
+`user` | string | Login user. Mandatory
+`password` | string | Login password. Mandatory.
+`commands` | array | An array of objects defining available commands for the server. Optional.
 
 **Command property summary**
 
 Property | Type | Notes | Description
 ---------|------|-------|------------
-`name` | string | optional, defaults to `"Command"` | Friendly name (used as label).
-`sudo` | boolean | optional, defaults to `false` | State if the command needs to be executed as root.
-`cmd` | string | mandatory | The command itself.
+`name` | string | Friendly name (used as label). Optional, defaults to `"Command"`.
+`sudo` | boolean | State if the command needs to be executed as root. Optional, defaults to `false`.
+`cmd` | string | The command itself. Mandatory.
 
 **Format**
 
