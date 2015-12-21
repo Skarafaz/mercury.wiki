@@ -40,8 +40,8 @@ Property | Type | Notes
 
 **Command property summary**
 
-Property | Type | Notes | Description
----------|------|-------|------------
+Property | Type | Notes
+---------|------|-------
 `name` | string | Friendly name (used as label). Optional, defaults to `"Command"`.
 `sudo` | boolean | State if the command needs to be executed as root. Optional, defaults to `false`.
 `cmd` | string | The command itself. Mandatory.
