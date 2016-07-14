@@ -4,7 +4,7 @@ Mercury-SSH reads configuration data from standard [JSON](http://en.wikipedia.or
 
 ## Requirements
 
-<p>Mercury-SSH needs _nohup_ and _sudo_ to be installed on the target server to work properly. If these binaries are located in some exotic places outside of the execution PATH, you can specify their path using `nohupPath` and `sudoPath` optional server properties (see next section for details).</p>
+<p>Mercury-SSH needs *nohup* and *sudo* to be installed on the target server to work properly. If these binaries are located in some exotic places outside of the execution PATH, you can specify their path using `nohupPath` and `sudoPath` optional server properties (see next section for details).</p>
 
 ## Writing a configuration file
 
@@ -41,8 +41,8 @@ Property | Type | Notes
 `port` | integer | Target port (1-65535). Optional, defaults to `22`.
 `user` | string | Login user. Mandatory
 `password` | string | Login password. Mandatory.
-`nohupPath` | string | _nohup_ binary path. Optional, defaults to `nohup`</code>.`
-`sudoPath` | string | _sudo_ binary path. Optional, defaults to `sudo`</code>.`
+`nohupPath` | string | *nohup* binary path. Optional, defaults to `nohup`</code>.`
+`sudoPath` | string | *sudo* binary path. Optional, defaults to `sudo`</code>.`
 `commands` | array | An array of objects defining available commands for the server. Optional.
 
 **Command property summary**
