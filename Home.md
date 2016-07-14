@@ -41,8 +41,8 @@ Property | Type | Notes
 `port` | integer | Target port (1-65535). Optional, defaults to `22`.
 `user` | string | Login user. Mandatory
 `password` | string | Login password. Mandatory.
-`nohupPath` | string | *nohup* binary path. Optional, defaults to `nohup`</code>.`
-`sudoPath` | string | *sudo* binary path. Optional, defaults to `sudo`</code>.`
+`nohupPath` | string | *nohup* binary path. Optional, defaults to `nohup`.
+`sudoPath` | string | *sudo* binary path. Optional, defaults to `sudo`.
 `commands` | array | An array of objects defining available commands for the server. Optional.
 
 **Command property summary**
