@@ -12,7 +12,7 @@ Few lines of code are better than thousand words, so let's start with a sample c
 
 ```javascript
 {
-    "name" : "Server",
+    "name" : "My server",
     "host" : "192.168.0.1",
     "port" : 22,
     "user" : "user",
@@ -21,7 +21,8 @@ Few lines of code are better than thousand words, so let's start with a sample c
     "commands" : [ {
         "name" : "Restart apache",
         "sudo" : true,
-        "cmd" : "service apache2 restart"
+        "cmd" : "service apache2 restart",
+        "confirm" : true
     }, {
         "name" : "Rsync",
         "sudo" : true,
@@ -52,7 +53,7 @@ Property | Type | Notes
 `name` | string | Friendly name (used as label). Optional, defaults to `"Command"`.
 `sudo` | boolean | State if the command needs to be executed as root. Optional, defaults to `false`.
 `cmd` | string | The command itself. Mandatory.
-`confirm` | string | Ask for confirm before command execution. Optional, defaults to `false`.
+`confirm` | string | Ask for confirmation before sending command. Optional, defaults to `false`.
 
 **Format**
 
