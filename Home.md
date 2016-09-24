@@ -6,6 +6,12 @@ Mercury-SSH reads configuration data from standard [JSON](http://en.wikipedia.or
 
 Mercury-SSH needs *nohup* and *sudo* to be installed on the target server to work properly. If these binaries are located in some exotic places outside of the execution PATH, you can specify their path using `nohupPath` and `sudoPath` optional server properties (see next section for details).
 
+## Authentication
+
+Public key authentication is the preferred authentication method used by Mercury-SSH. If public key authentication fails then a password will be prompted. You are free to embed the password in the configuration file or type it each time you send a command (note that sudo commands will always require password in order to be executed, even with public key authentication).
+
+Mercury-SSH uses a self generated 2048 bit RSA key. You can *export the public key* to sdcard and manually copy it to your server or let Mercury-SSH do this for you using the *send public key* feature (you still need password access to the target server to do this).
+
 ## Writing a configuration file
 
 Few lines of code are better than thousand words, so let's start with a sample configuration file:
@@ -41,7 +47,7 @@ Property | Type | Notes
 `host` | string | Target hostname or IP address. Mandatory.
 `port` | integer | Target port (1-65535). Optional, defaults to `22`.
 `user` | string | Login user. Mandatory
-`password` | string | Login password. Mandatory.
+`password` | string | Login password. Optional.
 `nohupPath` | string | *nohup* binary path. Optional, defaults to `nohup`.
 `sudoPath` | string | *sudo* binary path. Optional, defaults to `sudo`.
 `commands` | array | An array of objects defining available commands for the server. Optional.
