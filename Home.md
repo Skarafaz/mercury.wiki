@@ -18,7 +18,7 @@ Few lines of code are better than thousand words, so let's start with a sample c
 
 ```javascript
 {
-    "name" : "My server",
+    "name" : "Server",
     "host" : "192.168.0.1",
     "port" : 22,
     "user" : "user",
@@ -31,7 +31,7 @@ Few lines of code are better than thousand words, so let's start with a sample c
         "confirm" : true
     }, {
         "name" : "Rsync",
-        "sudo" : true,
+        "shellPath" : "dash",
         "cmd" : "rsync -a --delete /src/ /dst/"
     } ]
 }
@@ -48,6 +48,7 @@ Property | Type | Notes
 `port` | integer | Target port (1-65535). Optional, defaults to `22`.
 `user` | string | Login user. Mandatory
 `password` | string | Login password. Optional.
+`sudoNoPasswd` | boolean | Set it to `true` if `user` is allowed to call *sudo* with no password. Optional, defaults to `false`.
 `nohupPath` | string | *nohup* binary path. Optional, defaults to `nohup`.
 `sudoPath` | string | *sudo* binary path. Optional, defaults to `sudo`.
 `commands` | array | An array of objects defining available commands for the server. Optional.
@@ -58,6 +59,7 @@ Property | Type | Notes
 ---------|------|-------
 `name` | string | Friendly name (used as label). Optional, defaults to `"Command"`.
 `sudo` | boolean | State if the command needs to be executed as root. Optional, defaults to `false`.
+`shellPath` | string | Target shell binary path; the command will be executed by the specified shell. Optional, defaults to `"sh"`.
 `cmd` | string | The command itself. Mandatory.
 `confirm` | string | Ask for confirmation before sending command. Optional, defaults to `false`.
 
